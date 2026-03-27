@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SLIIT Microservices App</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; background: #f0f4f8; }
+    h1 { color: #2d3748; }
+    .status { margin-top: 20px; padding: 20px; background: white; border-radius: 8px; display: inline-block; }
+    button { margin-top: 20px; padding: 10px 20px; background: #4299e1; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    button:hover { background: #3182ce; }
+    #result { margin-top: 20px; font-size: 18px; color: #48bb78; }
+  </style>
+</head>
+<body>
+  <h1>SLIIT Microservices Frontend</h1>
+  <div class="status">
+    <p>Azure Static Web App is running!</p>
+    <button onclick="checkGateway()">Check Gateway Health</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    const GATEWAY_URL = "https://gateway.yellowpebble-aed6b4fd.eastus.azurecontainerapps.io";
+    async function checkGateway() {
+      document.getElementById('result').innerText = 'Checking...';
+      try {
+        const res = await fetch(GATEWAY_URL + '/health');
+        const data = await res.json();
+        document.getElementById('result').innerText = 'Gateway Status: ' + data.status;
+      } catch (err) {
+        document.getElementById('result').innerText = 'Error connecting to gateway';
+      }
+    }
+  </script>
+</body>
+</html>
